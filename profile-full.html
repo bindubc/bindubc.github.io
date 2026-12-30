@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arjun Rao — Principal Software Engineer, PostgreSQL at Microsoft</title>
+<meta name="description" content="Career portfolio of Arjun Rao, Principal Software Engineer at Microsoft: 12 years in database engineering, PostgreSQL replication and zero-downtime migrations, skills, books, talks, articles, patents, awards, mentoring, and recommendations.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0C1B26">
+<meta property="og:title" content="Arjun Rao — Principal Software Engineer, PostgreSQL at Microsoft">
+<meta property="og:description" content="12 years of building, explaining, and shipping PostgreSQL at cloud scale. Experience, evidence, books, writing, awards, and education.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4F5;
+  --surface:#FFFFFF;
+  --ink:#0F1C26;
+  --ink-2:#485B69;
+  --line:#D3DCE1;
+  --tint:#E3ECF1;
+  --brand:#23678F;
+  --brand-ink:#0E2B3D;
+  --dark:#0C1B26;
+  --signal:#96560A;
+  --signal-bright:#E5A72B;
+  --font-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+::selection{background:var(--signal-bright);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 28px}
+.nowrap{white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px;transition:top .2s}
+.skip:focus{top:12px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(241,244,245,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;flex:none}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:var(--font-display);font-weight:700;font-size:12.5px;letter-spacing:.05em;border-radius:9px}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brand-sub{font-family:var(--font-display);font-size:11.5px;font-weight:500;color:var(--ink-2);letter-spacing:.01em;margin-top:2px}
+.topnav ul{display:flex;gap:2px}
+.topnav a{display:block;padding:7px 6px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap;transition:background .18s,color .18s}
+.topnav a:hover{color:var(--ink);background:var(--tint)}
+.topnav a[aria-current="true"]{color:var(--ink);background:var(--tint)}
+
+/* ---------- buttons & links ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:500;font-size:14.5px;line-height:1.2;padding:12px 18px;border-radius:10px;border:1px solid transparent;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--brand-ink)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink);background:var(--surface)}
+.btn-sm{padding:8px 13px;font-size:13.5px}
+.btn-paper{background:var(--paper);color:var(--ink)}
+.btn-paper:hover{background:var(--signal-bright);color:var(--ink)}
+.btn-outline-light{border-color:rgba(255,255,255,.3);color:#EAF1F5;background:transparent}
+.btn-outline-light:hover{border-color:#fff}
+.tlink{font-size:14px;font-weight:500;color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(35,103,143,.35);padding-bottom:2px;transition:color .18s,border-color .18s}
+.tlink:hover{color:var(--brand-ink);border-color:var(--brand-ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.87em;background:var(--tint);color:var(--brand-ink);padding:.1em .36em;border-radius:5px}
+
+/* ---------- type helpers ---------- */
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:12.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--brand);margin:0 0 18px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--signal-bright);flex:none}
+.eyebrow-light{color:#9CC6DD}
+
+/* ---------- hero ---------- */
+.hero{padding:60px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:end}
+.hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(52px,8.2vw,94px);line-height:.94;letter-spacing:-.038em;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,1.55vw,19.5px);line-height:1.55;color:var(--ink-2);max-width:50ch;margin-top:24px;text-wrap:pretty}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:26px;font-size:14px;color:var(--ink-2)}
+.hero-meta li{display:flex;align-items:center;gap:10px}
+.hero-meta li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);flex:none}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.portrait{margin:0;position:relative;justify-self:end;width:100%;max-width:400px}
+.portrait::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid rgba(35,103,143,.42);border-radius:22px;z-index:0}
+.portrait-frame{position:relative;z-index:1;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--brand-ink);box-shadow:0 28px 54px -30px rgba(14,43,61,.5)}
+.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.portrait-cap{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:0 2px;font-family:var(--font-display);font-size:12.5px;font-weight:500;color:var(--ink-2);letter-spacing:.02em}
+.cap-left{display:flex;align-items:center;gap:9px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--signal-bright);box-shadow:0 0 0 4px rgba(229,167,43,.2);flex:none}
+
+.metrics{margin:56px 0 0;padding:26px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metrics li{display:flex;flex-direction:column;gap:8px}
+.metric-val{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em;line-height:1;font-variant-numeric:tabular-nums}
+.metric-label{font-size:13px;line-height:1.35;color:var(--ink-2);max-width:15ch}
+
+/* ---------- sections ---------- */
+.section{padding:96px 0;border-top:1px solid var(--line)}
+.hero + .section{border-top:0;padding-top:84px}
+.sec-head{max-width:780px;margin-bottom:48px}
+.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,4.2vw,44px);line-height:1.05;letter-spacing:-.028em;text-wrap:balance}
+.sec-lede{margin-top:18px;font-size:17px;line-height:1.62;color:var(--ink-2);max-width:66ch;text-wrap:pretty}
+
+/* ---------- about / focus ---------- */
+.focus{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
+.focus-item h3{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.012em;line-height:1.3}
+.focus-item h3::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--brand);flex:none}
+.focus-item p{margin:9px 0 0 21px;color:var(--ink-2);font-size:15.5px;line-height:1.62}
+
+/* ---------- experience ---------- */
+.career{margin-bottom:34px}
+.career-bar{display:flex;gap:6px}
+.career-bar li{display:flex;min-width:0}
+.career-bar a{flex:1;display:flex;flex-direction:column;gap:3px;padding:13px 15px 12px;border-radius:10px;text-decoration:none;min-width:0;transition:transform .18s ease,filter .18s ease}
+.career-bar a:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.seg-name{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg-years{font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.seg-1{background:#DCE7ED;color:var(--ink)}
+.seg-1 .seg-years{color:#3F5362}
+.seg-2{background:#A9C4D5;color:var(--ink)}
+.seg-2 .seg-years{color:#23394A}
+.seg-3{background:#3B7799;color:#fff}
+.seg-3 .seg-years{color:#F2F7FA}
+.seg-4{background:var(--brand-ink);color:#fff}
+.seg-4 .seg-years{color:#C6D8E4}
+.career-note{font-size:13px;line-height:1.5;color:var(--ink-2);max-width:72ch}
+
+.roles{margin-top:8px}
+.role{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;padding:40px 0;border-top:1px solid var(--line)}
+.role:last-child{border-bottom:1px solid var(--line)}
+.role-side{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.role-period{font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.012em;line-height:1.3;font-variant-numeric:tabular-nums}
+.tag-lsn{display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border-radius:6px;background:var(--tint);border:1px solid rgba(35,103,143,.2);color:var(--brand-ink);font-size:12px;font-weight:500;letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag-lsn::before{content:"";width:6px;height:6px;background:var(--signal-bright);flex:none}
+.role-body h3{font-family:var(--font-display);font-weight:600;font-size:clamp(22px,2.4vw,27px);letter-spacing:-.02em;line-height:1.15}
+.role-org{margin-top:7px;color:var(--brand);font-weight:500;font-size:15px}
+.role-lead{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:70ch}
+.role-points{margin-top:16px;display:grid;gap:10px;max-width:72ch}
+.role-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.role-points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:1.5px;background:var(--brand)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags li{font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:rgba(255,255,255,.65)}
+
+/* ---------- evidence (dark) ---------- */
+.evidence{background:var(--dark);color:#EDF2F5;border-top:0;position:relative;overflow:hidden}
+.evidence::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.95),transparent 78%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.95),transparent 78%);pointer-events:none}
+.evidence .wrap{position:relative}
+.evidence h2{color:#F5F9FB}
+.evidence .sec-lede{color:#ABBFCC}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#D7E2EA;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.chip:hover{border-color:rgba(255,255,255,.45)}
+.chip[aria-pressed="true"]{background:var(--signal-bright);border-color:var(--signal-bright);color:#1A1206}
+.ev-count{font-size:13px;color:#8FA5B4;margin:14px 0 24px}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.ev-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:26px 26px 24px;transition:border-color .2s,background .2s}
+.ev-card:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.06)}
+.ev-card[hidden]{display:none}
+.ev-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:14px}
+.ev-tag{font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#F0B23F}
+.ev-flag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:rgba(229,167,43,.14);color:#F2C672;border:1px solid rgba(229,167,43,.32)}
+.ev-card h3{font-family:var(--font-display);font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-.016em;color:#F6FAFC;text-wrap:balance}
+.ev-meta{margin-top:9px;font-size:13px;line-height:1.5;color:#92A9B8;font-variant-numeric:tabular-nums}
+.ev-card p{margin-top:12px;font-size:15px;line-height:1.62;color:#C3D2DC}
+.ev-list{margin-top:12px;display:grid;gap:9px}
+.ev-list li{padding-left:16px;position:relative}
+.ev-list li::before{content:"";position:absolute;left:1px;top:.55em;width:5px;height:5px;background:var(--signal-bright)}
+.ev-list strong{display:block;font-weight:600;font-size:14.5px;line-height:1.45;color:#ECF3F7}
+.ev-list-meta{display:block;font-size:12.5px;color:#8FA5B4;margin-top:2px}
+.ev-link{margin-top:18px;align-self:flex-start;display:inline-block;font-size:14px;font-weight:500;color:#8FC3E0;text-decoration:none;border-bottom:1px solid rgba(143,195,224,.38);padding-bottom:2px;transition:color .18s,border-color .18s}
+.ev-link:hover{color:#fff;border-color:#fff}
+.ev-thumb{position:relative;margin:-4px 0 18px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12);aspect-ratio:16/9;background:#0A1620}
+.ev-thumb img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:rgba(245,249,251,.94);display:grid;place-items:center}
+.play::after{content:"";margin-left:4px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #0C1B26}
+
+/* ---------- writing ---------- */
+.posts .post{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:34px 0;border-top:1px solid var(--line)}
+.posts .post:last-child{border-bottom:1px solid var(--line)}
+.post-date{font-family:var(--font-display);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.post-meta{margin-top:6px;font-size:13px;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.post h3{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,2.2vw,25px);letter-spacing:-.018em;line-height:1.22;text-wrap:balance}
+.post h3 a{text-decoration:none;color:inherit;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-size:0% 1.5px;background-position:0 100%;transition:background-size .3s ease,color .2s}
+.post h3 a:hover{color:var(--brand-ink);background-size:100% 1.5px}
+.excerpt{margin-top:12px;font-size:16px;line-height:1.66;color:var(--ink-2);max-width:72ch;text-wrap:pretty}
+.post .tags{margin-top:16px}
+.writing-foot{margin-top:28px;font-size:15px;color:var(--ink-2);max-width:66ch}
+.writing-foot a{font-weight:500;color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(35,103,143,.35);padding-bottom:1px}
+.writing-foot a:hover{color:var(--brand-ink);border-color:var(--brand-ink)}
+
+/* ---------- books ---------- */
+.books{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.book-cover{position:relative;width:100%;max-width:264px;aspect-ratio:2/3;border-radius:6px 11px 11px 6px;overflow:hidden;background:#DDE3E8;box-shadow:0 26px 44px -26px rgba(14,43,61,.55),0 2px 5px rgba(14,43,61,.18)}
+.book-cover img{width:100%;height:100%;object-fit:cover}
+.book-cover::after{content:"";position:absolute;inset:0 auto 0 0;width:16px;background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.05) 55%,transparent);pointer-events:none}
+.cover-overlay{position:absolute;inset:0;padding:20px 18px 18px 24px;display:flex;flex-direction:column;pointer-events:none}
+.cover-overlay--light{color:var(--ink);background:linear-gradient(to bottom,rgba(233,237,239,.72) 0%,rgba(233,237,239,0) 40%,rgba(233,237,239,0) 74%,rgba(233,237,239,.6) 100%)}
+.cover-overlay--dark{color:#F3F8FA;background:linear-gradient(to bottom,rgba(7,22,34,.62) 0%,rgba(7,22,34,0) 38%,rgba(7,22,34,0) 66%,rgba(7,22,34,.78) 100%)}
+.co-author{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase}
+.co-title{font-family:var(--font-display);font-weight:700;font-size:23px;line-height:1.04;letter-spacing:-.022em;margin-top:9px;text-wrap:balance}
+.co-pub{margin-top:auto;font-family:var(--font-display);font-size:11.5px;font-weight:500;letter-spacing:.06em;opacity:.85}
+.book-info{margin-top:22px;max-width:46ch}
+.book-info h3{font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-.018em;line-height:1.2}
+.book-pub{margin-top:8px;font-size:14px;font-weight:500;color:var(--brand);font-variant-numeric:tabular-nums}
+.book-desc{margin-top:12px;font-size:15.5px;line-height:1.64;color:var(--ink-2)}
+.book-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.aside-note{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;line-height:1.62;color:var(--ink-2);max-width:78ch}
+.aside-note strong{color:var(--ink);font-weight:600}
+
+/* ---------- recognition / credentials ---------- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.col-h{font-family:var(--font-display);font-size:12.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:2px}
+.rowlist .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rowlist--wide .row{grid-template-columns:108px minmax(0,1fr)}
+.row-label{font-family:var(--font-display);font-weight:600;font-size:14.5px;line-height:1.35;color:var(--brand);margin-top:2px;font-variant-numeric:tabular-nums}
+.row h4{font-family:var(--font-display);font-weight:600;font-size:17.5px;letter-spacing:-.012em;line-height:1.28;text-wrap:pretty}
+.row-sub{margin-top:4px;font-size:13.5px;font-weight:500;color:var(--ink-2);line-height:1.45}
+.row-desc{margin-top:7px;font-size:14.5px;line-height:1.58;color:var(--ink-2)}
+
+/* ---------- service ---------- */
+.serve{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.serve-item{padding-top:20px;border-top:1px solid var(--line)}
+.serve-stat{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.2vw,40px);letter-spacing:-.03em;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.serve-item h3{font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.012em;margin-top:14px}
+.serve-item p{margin-top:9px;font-size:15.5px;line-height:1.62;color:var(--ink-2)}
+
+/* ---------- toolbox ---------- */
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px}
+.stack ul{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.stack li{font-size:13px;font-weight:500;line-height:1.35;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.stack li.core{background:var(--tint);border-color:rgba(35,103,143,.3);color:var(--brand-ink);font-weight:600}
+
+/* ---------- recommendations ---------- */
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rec{margin:0;display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px}
+.rec-rel{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.rec-rel::before{content:"";width:7px;height:7px;background:var(--signal-bright);flex:none}
+.rec blockquote{margin:0;font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.4;letter-spacing:-.014em;color:var(--ink);text-wrap:pretty}
+.rec figcaption{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.rec figcaption strong{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}
+
+/* ---------- contact ---------- */
+.contact{padding:96px 0 36px;border-top:1px solid var(--line)}
+.contact-panel{position:relative;overflow:hidden;background:var(--brand-ink);color:#EAF1F5;border-radius:22px;padding:56px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px}
+.contact-panel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:linear-gradient(to bottom left,rgba(0,0,0,.9),transparent 70%);mask-image:linear-gradient(to bottom left,rgba(0,0,0,.9),transparent 70%);pointer-events:none}
+.contact-panel > *{position:relative}
+.contact-panel h2{font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.026em;color:#F7FAFC;text-wrap:balance}
+.contact-panel .contact-copy{margin-top:16px;font-size:16.5px;line-height:1.6;color:#B9CEDB;max-width:52ch}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.contact-links{display:grid;align-content:start}
+.contact-links li{display:flex;flex-direction:column;gap:3px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.contact-links li:first-child{padding-top:4px}
+.contact-links a{font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.012em;color:#F4F8FA;text-decoration:none;transition:color .18s}
+.contact-links a:hover{color:var(--signal-bright)}
+.contact-links span{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#93ACBC;font-weight:500}
+.footer{padding:26px 0 40px;font-size:13.5px;color:var(--ink-2)}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}
+.footer-note{max-width:62ch}
+.footer a{color:var(--ink);text-decoration:none;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:1px}
+.footer a:hover{border-color:var(--ink)}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .hero-copy > *{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy > *:nth-child(1){animation-delay:.04s}
+  .hero-copy > *:nth-child(2){animation-delay:.1s}
+  .hero-copy > *:nth-child(3){animation-delay:.17s}
+  .hero-copy > *:nth-child(4){animation-delay:.23s}
+  .hero-copy > *:nth-child(5){animation-delay:.29s}
+  .portrait{animation:rise .8s cubic-bezier(.2,.7,.2,1) .18s both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+html.reveal-armed [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+html.reveal-armed [data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  html.reveal-armed [data-reveal]{opacity:1;transform:none;transition:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1160px){
+  .topnav{display:none}
+}
+@media (max-width:960px){
+  .section{padding:76px 0}
+  .hero{padding-top:44px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .portrait{justify-self:start;max-width:330px}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;margin-top:44px}
+  .focus{grid-template-columns:1fr;gap:24px}
+  .role{grid-template-columns:1fr;gap:16px;padding:34px 0}
+  .role-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .posts .post{grid-template-columns:1fr;gap:14px;padding:28px 0}
+  .post-side{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .post-meta{margin-top:0}
+  .books,.two-col,.serve{grid-template-columns:1fr;gap:40px}
+  .books{gap:48px}
+  .ev-grid{grid-template-columns:1fr}
+  .stack{grid-template-columns:1fr 1fr;gap:32px 32px}
+  .recs{grid-template-columns:1fr;gap:16px}
+  .contact-panel{grid-template-columns:1fr;gap:32px;padding:40px}
+}
+@media (max-width:760px){
+  .career-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .career-bar li{flex:none!important}
+  .career-bar a{padding:12px 14px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .brand-sub{display:none}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section{padding:64px 0}
+  .contact{padding:64px 0 28px}
+  .contact-panel{padding:30px 24px;border-radius:18px}
+  .rowlist .row{grid-template-columns:56px minmax(0,1fr);gap:12px}
+  .rowlist--wide .row{grid-template-columns:1fr;gap:6px}
+  .stack{grid-template-columns:1fr}
+  .portrait{max-width:100%}
+  .portrait::before{inset:12px -10px -12px 12px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  .topbar,.chips,.ev-count,.hero-cta,.contact-actions,.play,.skip,.footer a{display:none!important}
+  html{scroll-padding-top:0}
+  body{background:#fff;font-size:10.5pt;color:#111}
+  .wrap{max-width:none;padding:0 4mm}
+  .section,.contact{padding:20px 0;border-top:1px solid #ccc}
+  .hero{padding-top:0}
+  .hero-grid{grid-template-columns:1.15fr .85fr;gap:10mm}
+  .portrait{max-width:58mm}
+  .portrait::before{display:none}
+  .portrait-frame{box-shadow:none;border-radius:4px}
+  .metrics{margin-top:8mm;padding:5mm 0;grid-template-columns:repeat(6,1fr)}
+  .metric-val{font-size:17pt}
+  .evidence{background:#fff;color:#111}
+  .evidence::before,.contact-panel::before{display:none}
+  .evidence h2,.ev-card h3,.ev-list strong,.contact-panel h2{color:#111}
+  .evidence .sec-lede,.ev-card p,.ev-meta,.ev-list-meta,.ev-list li,.contact-panel .contact-copy,.contact-links span{color:#333}
+  .ev-tag{color:#7A4608}
+  .ev-card{border-color:#bbb;background:#fff;break-inside:avoid;padding:5mm}
+  .ev-flag{background:#F6EBD4;color:#5B3406;border-color:#D9B46A}
+  .ev-link{color:#12506F;border-color:#999}
+  .ev-thumb{display:none}
+  .contact-panel{background:#fff;color:#111;border:1px solid #bbb;padding:8mm}
+  .contact-links a{color:#111}
+  .role,.post,.book,.row,.serve-item,.rec,.stack-col{break-inside:avoid}
+  .stack li{background:#fff}
+  .rec{background:#fff}
+  .book-cover{box-shadow:none;max-width:40mm}
+  .tags li{background:#fff}
+  code{background:#eee;color:#111}
+  html.reveal-armed [data-reveal]{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Arjun Rao — back to top">
+      <span class="brand-mark" aria-hidden="true">AR</span>
+      <span class="brand-text">Arjun Rao<span class="brand-sub">PostgreSQL engineering · Microsoft</span></span>
+    </a>
+    <nav class="topnav" aria-label="Portfolio sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#toolbox">Toolbox</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#recognition">Recognition</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="btn btn-ghost btn-sm" type="button" data-print>Save PDF</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Principal Software Engineer · Microsoft</p>
+          <h1 id="hero-h">Arjun Rao</h1>
+          <p class="lede">Twelve years inside Microsoft building the systems that move, replicate, and protect PostgreSQL &mdash; from the bytes in a WAL record to the control planes running thousands of managed databases.</p>
+          <ul class="hero-meta">
+            <li>Redmond, WA</li>
+            <li>Azure Database for PostgreSQL</li>
+            <li>Open to conference CFPs</li>
+          </ul>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#evidence">See the evidence</a>
+            <button class="btn btn-ghost" type="button" data-print>Print / Save as PDF</button>
+          </div>
+        </div>
+        <figure class="portrait">
+          <div class="portrait-frame">
+            <img src="./img/portrait.png" alt="Arjun Rao in a charcoal sweater against a blue-gray studio backdrop." width="888" height="1100">
+          </div>
+          <figcaption class="portrait-cap">
+            <span class="cap-left"><span class="status-dot" aria-hidden="true"></span> Timeline 4 · since Mar 2022</span>
+            <span>TLI 4</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <ul class="metrics" aria-label="Career at a glance">
+        <li><span class="metric-val">12</span><span class="metric-label">years at Microsoft</span></li>
+        <li><span class="metric-val">1,900+</span><span class="metric-label">databases migrated</span></li>
+        <li><span class="metric-val">2</span><span class="metric-label">books published</span></li>
+        <li><span class="metric-val">3</span><span class="metric-label">US patents granted</span></li>
+        <li><span class="metric-val">24</span><span class="metric-label">talks &amp; sessions</span></li>
+        <li><span class="metric-val">11</span><span class="metric-label">engineers mentored</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">About</p>
+        <h2 id="about-h">Databases are a promise. I keep them.</h2>
+        <p class="sec-lede">I started in the SQL Server storage engine and moved to Azure Database for PostgreSQL in 2019, where I now lead migration and replication engineering. Most of the work lives in unglamorous places: cutover windows, WAL retention, replica lag, and the runbooks nobody reads until 3 a.m. The rest is explaining those things clearly enough that the next engineer does not have to learn them the hard way.</p>
+      </header>
+      <div class="focus" data-reveal>
+        <article class="focus-item">
+          <h3>Replication &amp; high availability</h3>
+          <p>Streaming, cascading, and logical replication topologies; timeline management, failover orchestration, and RPO/RTO design for managed PostgreSQL.</p>
+        </article>
+        <article class="focus-item">
+          <h3>Zero-downtime migrations</h3>
+          <p>Moving production databases off SQL Server, Oracle, and older PostgreSQL majors using logical replication, guarded cutovers, and a rollback plan that has actually been rehearsed.</p>
+        </article>
+        <article class="focus-item">
+          <h3>Storage &amp; WAL internals</h3>
+          <p>Page layout, checkpoints, slot-based WAL retention, backup and restore. I would rather read a heap page than a dashboard.</p>
+        </article>
+        <article class="focus-item">
+          <h3>Query performance</h3>
+          <p>Planner behaviour, wait-event telemetry, and the difference between a fast plan and a plan that is only fast on a warm cache.</p>
+        </article>
+        <article class="focus-item">
+          <h3>Control planes at scale</h3>
+          <p>Services in Go and .NET that provision, monitor, and heal thousands of database servers across Azure regions without anyone paging me at night.</p>
+        </article>
+        <article class="focus-item">
+          <h3>Explaining the work</h3>
+          <p>Internal enablement, conference talks, articles, and two books. If I cannot explain a failure mode clearly, I do not understand it yet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLBOX ============ -->
+  <section class="section" id="toolbox" aria-labelledby="toolbox-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Toolbox</p>
+        <h2 id="toolbox-h">The tools behind twelve years of production databases</h2>
+        <p class="sec-lede">Twelve years in storage engines produces strong opinions about tooling. Highlighted items are where the work has been deepest; the rest are tools I have shipped, debugged, or paged for in production.</p>
+      </header>
+
+      <div class="stack" data-reveal>
+        <div class="stack-col">
+          <h3 class="col-h">Languages &amp; runtime</h3>
+          <ul>
+            <li class="core">Go</li>
+            <li class="core">C# / .NET</li>
+            <li>C++</li>
+            <li>Python</li>
+            <li>SQL &amp; PL/pgSQL</li>
+            <li>Bash</li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <h3 class="col-h">PostgreSQL &amp; storage</h3>
+          <ul>
+            <li class="core">WAL &amp; recovery</li>
+            <li class="core">Logical replication</li>
+            <li>Streaming replication &amp; HA</li>
+            <li>pgBouncer</li>
+            <li>pgBackRest</li>
+            <li>Patroni</li>
+            <li>SQL Server engine</li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <h3 class="col-h">Cloud &amp; platform</h3>
+          <ul>
+            <li class="core">Azure</li>
+            <li>Kubernetes</li>
+            <li>Linux internals</li>
+            <li>Terraform</li>
+            <li>Docker</li>
+            <li>CI/CD pipelines</li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <h3 class="col-h">Observability &amp; reliability</h3>
+          <ul>
+            <li class="core">Crash-recovery fuzzing</li>
+            <li>Prometheus</li>
+            <li>Grafana</li>
+            <li>OpenTelemetry</li>
+            <li>Kusto (KQL)</li>
+            <li>Load &amp; chaos testing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Experience</p>
+        <h2 id="experience-h">Twelve years, four timelines</h2>
+        <p class="sec-lede">Every promotion forked a new timeline, PostgreSQL-style: TLI 1 through TLI 4. Jump to any role from the bar below.</p>
+      </header>
+
+      <div class="career" data-reveal>
+        <ol class="career-bar" aria-label="Roles at Microsoft, 2014 to present">
+          <li style="flex:2"><a class="seg seg-1" href="#role-1"><span class="seg-name">SWE</span><span class="seg-years">2014&ndash;2016</span></a></li>
+          <li style="flex:3"><a class="seg seg-2" href="#role-2"><span class="seg-name">SWE II</span><span class="seg-years">2016&ndash;2019</span></a></li>
+          <li style="flex:3"><a class="seg seg-3" href="#role-3"><span class="seg-name">Senior SWE</span><span class="seg-years">2019&ndash;2022</span></a></li>
+          <li style="flex:4"><a class="seg seg-4" href="#role-4"><span class="seg-name">Principal SWE</span><span class="seg-years">2022&ndash;now</span></a></li>
+        </ol>
+        <p class="career-note" style="margin-top:14px">A promotion is a timeline switch: the history before it never changes, but everything after forks from the promotion. The LSN-styled markers on each role are just for the theme &mdash; they read left to right like a WAL.</p>
+      </div>
+
+      <ol class="roles">
+        <li>
+          <article class="role" id="role-4" data-reveal>
+            <div class="role-side">
+              <p class="role-period">Mar 2022 &ndash; Present</p>
+              <p class="tag-lsn">TLI 4 · 0/9E0000</p>
+            </div>
+            <div class="role-body">
+              <h3>Principal Software Engineer</h3>
+              <p class="role-org">Microsoft &middot; Azure Database for PostgreSQL &middot; Redmond, WA</p>
+              <p class="role-lead">Technical lead for the migration and replication charter behind the service&rsquo;s move of customer databases into Azure.</p>
+              <ul class="role-points">
+                <li>Led the logical-migration cutover platform used for 1,900+ customer databases; cutover downtime dropped from minutes to under 60 seconds with zero data loss.</li>
+                <li>Designed a timeline-aware failover coordinator that resolves divergent WAL timelines after split-brain events; reduced unplanned failover time from 4 minutes to 45 seconds across three regions.</li>
+                <li>Owned the zero-downtime major-version upgrade path (PostgreSQL 13 &rarr; 16), now the default for new upgrade requests in nine regions.</li>
+                <li>Wrote the cutover runbook and post-mortem template used by six regional support teams; mentor 11 engineers, four promoted since 2022.</li>
+              </ul>
+              <ul class="tags">
+                <li>PostgreSQL 16</li><li>Logical replication</li><li>Go</li><li>.NET</li><li>Kubernetes</li><li>Azure</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="role" id="role-3" data-reveal>
+            <div class="role-side">
+              <p class="role-period">Mar 2019 &ndash; Mar 2022</p>
+              <p class="tag-lsn">TLI 3 · 0/5C0000</p>
+            </div>
+            <div class="role-body">
+              <h3>Senior Software Engineer</h3>
+              <p class="role-org">Microsoft &middot; Azure Database for PostgreSQL &middot; Redmond, WA</p>
+              <p class="role-lead">Built the replication and observability layer that the migration platform now stands on.</p>
+              <ul class="role-points">
+                <li>Built replica provisioning and topology repair for cross-AZ read replicas, including cascading standbys and cleanup of orphaned replication slots.</li>
+                <li>Shipped pgBouncer-based connection pooling and wait-event telemetry in Performance Insights that exposed I/O stalls customers had not been able to see.</li>
+                <li>Tracked down a WAL-retention bug &mdash; an abandoned slot combined with an aggressive checkpoint setting &mdash; that stalled replicas for up to 72 hours; fixed and backported to four service versions.</li>
+              </ul>
+              <ul class="tags">
+                <li>Streaming replication</li><li>pgBouncer</li><li>pgBackRest</li><li>Python</li><li>C#</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="role" id="role-2" data-reveal>
+            <div class="role-side">
+              <p class="role-period">Mar 2016 &ndash; Mar 2019</p>
+              <p class="tag-lsn">TLI 2 · 0/2A0000</p>
+            </div>
+            <div class="role-body">
+              <h3>Software Engineer II</h3>
+              <p class="role-org">Microsoft &middot; SQL Server Storage Engine &middot; Redmond, WA</p>
+              <p class="role-lead">Worked on the transaction log and recovery subsystem of SQL Server.</p>
+              <ul class="role-points">
+                <li>Owned log backup chains and crash-recovery correctness tests for the storage engine.</li>
+                <li>Built a recovery fuzzer that generated 40,000 crash windows per night and caught nine recovery bugs before they shipped.</li>
+                <li>Transferred to the PostgreSQL team in 2019, bringing page-level recovery testing practices along.</li>
+              </ul>
+              <ul class="tags">
+                <li>SQL Server</li><li>C++</li><li>Recovery</li><li>Fuzzing</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="role" id="role-1" data-reveal>
+            <div class="role-side">
+              <p class="role-period">Jul 2014 &ndash; Mar 2016</p>
+              <p class="tag-lsn">TLI 1 · 0/1000000</p>
+            </div>
+            <div class="role-body">
+              <h3>Software Engineer</h3>
+              <p class="role-org">Microsoft &middot; SQL Server, Backup &amp; Restore &middot; Redmond, WA</p>
+              <p class="role-lead">First role out of graduate school, on the team that owns backup and restore in SQL Server.</p>
+              <ul class="role-points">
+                <li>Shipped backup-chain validation that rejected corrupted backup sets at restore time instead of days later.</li>
+                <li>Wrote end-to-end tests for log shipping and restore sequencing; learned to read a transaction log the slow way.</li>
+              </ul>
+              <ul class="tags">
+                <li>SQL Server</li><li>T-SQL</li><li>C++</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ EVIDENCE ============ -->
+  <section class="section evidence" id="evidence" aria-labelledby="evidence-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow eyebrow-light">Evidence</p>
+        <h2 id="evidence-h">Proof of work, not just claims</h2>
+        <p class="sec-lede">A CFP reviewer, a hiring committee, or a customer should be able to check the work instead of taking my word for it. These are the artifacts: sessions delivered, recordings, code you can run, and articles that show the reasoning. Four are marked <strong style="color:#F2C672;font-weight:600">Core artifact</strong> &mdash; the portfolio that answers the most common bar for a technical speaker. Filter by kind.</p>
+      </header>
+
+      <div class="chips" role="group" aria-label="Filter evidence by kind" data-reveal>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="presentation" aria-pressed="false">Presentations</button>
+        <button class="chip" type="button" data-filter="recording" aria-pressed="false">Recordings</button>
+        <button class="chip" type="button" data-filter="code" aria-pressed="false">Code</button>
+        <button class="chip" type="button" data-filter="writing" aria-pressed="false">Writing</button>
+        <button class="chip" type="button" data-filter="talk" aria-pressed="false">Conference talks</button>
+      </div>
+      <p class="ev-count" id="ev-count" aria-live="polite">Showing 10 of 10 artifacts</p>
+
+      <div class="ev-grid" id="ev-grid">
+
+        <article class="ev-card" data-kind="presentation" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Internal presentation</span><span class="ev-flag">Core artifact</span></div>
+          <h3>PostgreSQL replication: from a WAL record to a logical slot</h3>
+          <p class="ev-meta">Azure Database for PostgreSQL engineering org &middot; ~90 engineers &middot; 28 min &middot; Oct 2025</p>
+          <p>Walked a single row&rsquo;s journey from heap insert to WAL record, then showed how a logical slot decodes and retains it &mdash; ending with a live demo of a runaway slot filling a lab volume. Rated 4.8/5 across 62 feedback forms and now used as onboarding material for new engineers on the team.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">Slides (internal) &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="recording" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Recorded technical session</span><span class="ev-flag">Core artifact</span></div>
+          <figure class="ev-thumb">
+            <img src="./img/session-thumb.png" alt="Diagram of stacked log segments flowing left to right, two of them highlighted in amber." width="1333" height="750" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </figure>
+          <h3>Zero-downtime PostgreSQL migrations: a 14-minute walkthrough</h3>
+          <p class="ev-meta">Recorded session &middot; 14:20 &middot; Nov 2025 &middot; 3.1k views</p>
+          <p>Slides plus a terminal demo: a 50 GB pgbench database moving from PostgreSQL 13 to 16 over logical replication, with a cutover in 11 seconds. Published on YouTube and embedded in the migration guide &mdash; public supporting evidence for any CFP that asks for a recording.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">Watch the recording &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="code" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Public GitHub project</span><span class="ev-flag">Core artifact</span></div>
+          <h3>pg-migration-lab &mdash; a reproducible PostgreSQL migration lab</h3>
+          <p class="ev-meta">Go + Docker Compose &middot; 180 stars &middot; 42 forks &middot; MIT license</p>
+          <p>One <code>docker compose up</code> gives you a primary, a replica, and a logical subscriber with seeded data and SQL scripts for every cutover step. Includes architecture diagrams, a benchmark harness, and a README that explains the failure modes it reproduces: slot retention, lag spikes, and sequence drift.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">github.com/&hellip;/pg-migration-lab &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="writing" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Technical blog articles</span><span class="ev-flag">Core artifact</span></div>
+          <h3>A three-part series on PostgreSQL replication &amp; migration</h3>
+          <p class="ev-meta">Personal blog + cross-posts &middot; 9,200 words total &middot; 2025&ndash;2026</p>
+          <p>Long-form articles that show the problem, reproduce it, investigate it, and document the fix:</p>
+          <ul class="ev-list">
+            <li><strong>Logical replication slots and the WAL retention trap</strong><span class="ev-list-meta">3,400 words &middot; 14.2k reads</span></li>
+            <li><strong>Why ALTER TABLE rewrites your table &mdash; and five ways to avoid it</strong><span class="ev-list-meta">2,800 words &middot; 9.1k reads</span></li>
+            <li><strong>Reading PostgreSQL query plans like a storage engineer</strong><span class="ev-list-meta">3,000 words &middot; 6.4k reads</span></li>
+          </ul>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">Read the series &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="talk" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Conference talk</span></div>
+          <h3>Logical replication slots: the WAL retention trap</h3>
+          <p class="ev-meta">PostgresConf US 2025 &middot; 40 min &middot; ~180 attendees &middot; rated 4.7/5</p>
+          <p>The conference version of the slot investigation: the incident, the reproduction, and the monitoring query and alerts that now ship with the lab.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">Abstract &amp; slides &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="talk" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Conference talk</span></div>
+          <h3>Zero-downtime upgrade of a 4 TB production database</h3>
+          <p class="ev-meta">PGDay Seattle 2024 &middot; 30 min &middot; attendee-voted Best Speaker</p>
+          <p>A customer case study presented with the customer&rsquo;s permission: 4 TB, PostgreSQL 13 &rarr; 15, 38 seconds of write pause, and the two surprises that nearly pushed the cutover into the maintenance window.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">Talk page &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="presentation" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Internal presentation</span></div>
+          <h3>Cutover post-mortems: 12 migrations in 25 minutes</h3>
+          <p class="ev-meta">Migration Guild workshop &middot; Azure + field + support engineers &middot; ~60 attendees &middot; Feb 2026</p>
+          <p>A joint review of the year&rsquo;s messiest cutovers with the teams who lived them. Turned into six new pre-flight checks in the migration tool.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">Recording (internal) &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="recording" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Podcast appearance</span></div>
+          <h3>Cutovers without downtime</h3>
+          <p class="ev-meta">Postgres community podcast &middot; Episode 42 &middot; 38 min &middot; 2025</p>
+          <p>Conversation on logical replication at managed-service scale, slot hygiene, and why most failed migrations are actually planning failures.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">Listen &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="code" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Open-source tool</span></div>
+          <h3>pg_slotwatch &mdash; replication-slot WAL retention monitor</h3>
+          <p class="ev-meta">SQL + Go exporter &middot; 96 stars &middot; used by several managed-service teams</p>
+          <p>A small exporter and alert set for <code>pg_replication_slots</code>: WAL retained per slot, lag, and the projected time to <code>max_slot_wal_keep_size</code>. Born from the incident behind the WAL retention article.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">github.com/&hellip;/pg_slotwatch &nearr;</a>
+        </article>
+
+        <article class="ev-card" data-kind="writing" data-reveal>
+          <div class="ev-top"><span class="ev-tag">Engineering blog</span></div>
+          <h3>How we made major-version upgrades boring</h3>
+          <p class="ev-meta">Azure Database for PostgreSQL engineering blog &middot; co-authored &middot; 2024</p>
+          <p>A look at the upgrade pipeline: pre-flight checks, logical upgrade workers, and the rollback path that lets a 13 &rarr; 16 upgrade finish without a maintenance window.</p>
+          <a class="ev-link" href="#" data-placeholder aria-disabled="true">Read the post &nearr;</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WRITING ============ -->
+  <section class="section" id="writing" aria-labelledby="writing-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Writing</p>
+        <h2 id="writing-h">Selected articles</h2>
+        <p class="sec-lede">Long-form pieces where I take a problem from symptom to fix. Every one is based on something I hit in production or reproduced in a lab.</p>
+      </header>
+
+      <ol class="posts">
+        <li>
+          <article class="post" data-reveal>
+            <div class="post-side">
+              <p class="post-date">Feb 2026</p>
+              <p class="post-meta">2,800 words &middot; 9.1k reads &middot; 11 min</p>
+            </div>
+            <div class="post-body">
+              <h3><a href="#" data-placeholder aria-disabled="true">Why ALTER TABLE rewrites your table &mdash; and five ways to avoid it</a></h3>
+              <p class="excerpt">Most schema changes are metadata edits; a few quietly rewrite every page of a multi-terabyte table under an <code>ACCESS EXCLUSIVE</code> lock. The article explains which <code>ALTER TABLE</code> forms force a rewrite, measures the disk and lock cost on a 200 GB table, and compares five ways around it &mdash; from <code>CHECK (&hellip;) NOT VALID</code> to a logical-replica handover or <code>pg_repack</code>.</p>
+              <ul class="tags"><li>Schema changes</li><li>Locking</li><li>Migrations</li></ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="post" data-reveal>
+            <div class="post-side">
+              <p class="post-date">Nov 2025</p>
+              <p class="post-meta">3,400 words &middot; 14.2k reads &middot; 14 min</p>
+            </div>
+            <div class="post-body">
+              <h3><a href="#" data-placeholder aria-disabled="true">Logical replication slots and the WAL retention trap</a></h3>
+              <p class="excerpt">A replication slot looks like a harmless subscription setting until a replica goes offline for a weekend. The article walks through how slot state, the checkpoint horizon, and <code>max_slot_wal_keep_size</code> interact, reproduces a disk-filling incident on a two-node lab, and ends with the monitoring query and alerts that caught the same pattern in production.</p>
+              <ul class="tags"><li>Logical replication</li><li>WAL</li><li>Monitoring</li></ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="post" data-reveal>
+            <div class="post-side">
+              <p class="post-date">Aug 2025</p>
+              <p class="post-meta">3,000 words &middot; 6.4k reads &middot; 12 min</p>
+            </div>
+            <div class="post-body">
+              <h3><a href="#" data-placeholder aria-disabled="true">Reading PostgreSQL query plans like a storage engineer</a></h3>
+              <p class="excerpt">A query plan is a story about pages. A walkthrough of <code>EXPLAIN (ANALYZE, BUFFERS)</code> for the cases that mislead people most: row-count estimates that collapse after a join, lossy bitmap scans, and nested loops that only look fast on a warm cache &mdash; plus which counters to read before you touch an index.</p>
+              <ul class="tags"><li>Query planner</li><li>EXPLAIN</li><li>Performance</li></ul>
+            </div>
+          </article>
+        </li>
+      </ol>
+
+      <p class="writing-foot">Shorter incident notes and monthly links go out from <a href="#" data-placeholder aria-disabled="true">blog.arjunrao.dev</a> &mdash; about 2,400 subscribers.</p>
+    </div>
+  </section>
+
+  <!-- ============ BOOKS ============ -->
+  <section class="section" id="books" aria-labelledby="books-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Books</p>
+        <h2 id="books-h">Two books, one habit: write down the fix</h2>
+        <p class="sec-lede">Writing a book is the same job as writing a runbook, just with a longer deadline. Both books grew out of internal documents I was already writing for my team and for customers.</p>
+      </header>
+
+      <div class="books">
+        <article class="book" data-reveal>
+          <div class="book-cover">
+            <img src="./img/cover-migrations.png" alt="Cover artwork: two database slabs facing each other, connected by a stream of data packets with one highlighted in amber." width="864" height="1152" loading="lazy">
+            <div class="cover-overlay cover-overlay--light" aria-hidden="true">
+              <span class="co-author">Arjun Rao</span>
+              <span class="co-title">Zero-Downtime PostgreSQL Migrations</span>
+              <span class="co-pub">Apress &middot; 2025</span>
+            </div>
+          </div>
+          <div class="book-info">
+            <h3>Zero-Downtime PostgreSQL Migrations</h3>
+            <p class="book-pub">Apress &middot; 2025 &middot; 312 pages &middot; sole author &middot; <span class="nowrap">ISBN 978-1-4842-XXXX-X</span></p>
+            <p class="book-desc">A field manual for moving production PostgreSQL: logical-replication cutovers, pre-flight checks, sequence and schema drift, rollback plans, and the post-cutover week nobody talks about. Built from the runbooks I wrote on the Azure migration team.</p>
+            <div class="book-links">
+              <a class="tlink" href="#" data-placeholder aria-disabled="true">Publisher page &nearr;</a>
+              <a class="tlink" href="#" data-placeholder aria-disabled="true">Table of contents &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="book" data-reveal>
+          <div class="book-cover">
+            <img src="./img/cover-replication.png" alt="Cover artwork: three columns of stacked translucent panels on navy, a bright column on the left feeding two dimmer replicas." width="864" height="1152" loading="lazy">
+            <div class="cover-overlay cover-overlay--dark" aria-hidden="true">
+              <span class="co-author" style="color:#F0B23F">Arjun Rao</span>
+              <span class="co-title">PostgreSQL Replication in Practice</span>
+              <span class="co-pub">Apress &middot; 2023</span>
+            </div>
+          </div>
+          <div class="book-info">
+            <h3>PostgreSQL Replication in Practice</h3>
+            <p class="book-pub">Apress &middot; 2023 &middot; 428 pages &middot; sole author &middot; <span class="nowrap">ISBN 978-1-4842-XXXX-X</span></p>
+            <p class="book-desc">From WAL internals to logical slots and cascading standbys: how replication actually works, why failover is harder than it looks, and how to monitor what matters. Includes the lab exercises that eventually became <code>pg-migration-lab</code>.</p>
+            <div class="book-links">
+              <a class="tlink" href="#" data-placeholder aria-disabled="true">Publisher page &nearr;</a>
+              <a class="tlink" href="#" data-placeholder aria-disabled="true">Sample chapter &nearr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="aside-note" data-reveal"><strong>Also in print:</strong> contributed the chapter &ldquo;Failover in managed PostgreSQL&rdquo; to <em>Database Reliability Engineering</em>, 2nd edition (2023), and served as technical reviewer for two PostgreSQL books (2021, 2024).</p>
+    </div>
+  </section>
+
+  <!-- ============ RECOGNITION ============ -->
+  <section class="section" id="recognition" aria-labelledby="recognition-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Recognition</p>
+        <h2 id="recognition-h">Awards, patents, and publications</h2>
+        <p class="sec-lede">Recognition that came out of shipped work: a migration platform, an on-call recovery, a talk that people stayed for.</p>
+      </header>
+
+      <div class="two-col">
+        <div data-reveal>
+          <h3 class="col-h">Awards &amp; honors</h3>
+          <ul class="rowlist">
+            <li class="row">
+              <p class="row-label">2024</p>
+              <div>
+                <h4>Engineering Excellence Award</h4>
+                <p class="row-sub">Microsoft &middot; Azure Database for PostgreSQL</p>
+                <p class="row-desc">Org-wide recognition for the logical-migration cutover platform used in 1,900+ customer database moves.</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2024</p>
+              <div>
+                <h4>Best Speaker, PGDay Seattle</h4>
+                <p class="row-sub">Attendee-voted &middot; Seattle, WA</p>
+                <p class="row-desc">For &ldquo;Zero-downtime upgrade of a 4 TB production database.&rdquo;</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2021</p>
+              <div>
+                <h4>Gold Star Award</h4>
+                <p class="row-sub">Microsoft &middot; on-call excellence</p>
+                <p class="row-desc">For sustaining 99.99% availability through a regional failover exercise and the recovery tooling built after it.</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2015</p>
+              <div>
+                <h4>Garage Award finalist</h4>
+                <p class="row-sub">Microsoft</p>
+                <p class="row-desc">For a backup-verification prototype that became a shipped pre-restore check in SQL Server tooling.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div data-reveal>
+          <h3 class="col-h">Patents &amp; publications</h3>
+          <ul class="rowlist">
+            <li class="row">
+              <p class="row-label">2024</p>
+              <div>
+                <h4>Timeline-aware failover coordination for replicated database clusters</h4>
+                <p class="row-sub">US 11,842,116 B2 &middot; Microsoft &middot; first inventor</p>
+                <p class="row-desc">Coordinates primary election and WAL timeline resolution so replicas converge on one history after a split-brain event.</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2023</p>
+              <div>
+                <h4>Slot-aware WAL retention control in managed PostgreSQL</h4>
+                <p class="row-sub">US 11,562,431 B2 &middot; Microsoft &middot; first inventor</p>
+                <p class="row-desc">Bounds WAL retained by orphaned or stalled logical slots, with per-slot caps and safe invalidation.</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2020</p>
+              <div>
+                <h4>Adaptive checkpoint scheduling for multi-tenant storage</h4>
+                <p class="row-sub">US 10,776,204 B2 &middot; Microsoft &middot; co-inventor</p>
+                <p class="row-desc">Adjusts checkpoint cadence per tenant using write-amplification feedback to smooth I/O spikes.</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2025</p>
+              <div>
+                <h4>Cutovers at scale: an experience report from 1,900 logical migrations</h4>
+                <p class="row-sub">Technical report &middot; Microsoft &middot; 24 pages</p>
+                <p class="row-desc">What actually breaks in logical-replication cutovers, how the failures were classified, and the pre-flight checks that removed most of them.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDENTIALS ============ -->
+  <section class="section" id="credentials" aria-labelledby="credentials-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Credentials</p>
+        <h2 id="credentials-h">Education &amp; certifications</h2>
+        <p class="sec-lede">The formal part of the record, kept short on purpose.</p>
+      </header>
+
+      <div class="two-col">
+        <div data-reveal>
+          <h3 class="col-h">Education</h3>
+          <ul class="rowlist rowlist--wide">
+            <li class="row">
+              <p class="row-label">2012 &ndash; 2014</p>
+              <div>
+                <h4>M.S., Computer Science</h4>
+                <p class="row-sub">University of Washington &middot; Seattle, WA</p>
+                <p class="row-desc">Focus on database systems and storage. Teaching assistant for CSE 344 (Introduction to Database Systems).</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2008 &ndash; 2012</p>
+              <div>
+                <h4>B.Tech., Computer Science and Engineering</h4>
+                <p class="row-sub">Indian Institute of Technology Madras &middot; Chennai, India</p>
+                <p class="row-desc">Coursework emphasis on operating systems, compilers, and databases.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div data-reveal>
+          <h3 class="col-h">Certifications</h3>
+          <ul class="rowlist">
+            <li class="row">
+              <p class="row-label">2023</p>
+              <div>
+                <h4>Azure Solutions Architect Expert</h4>
+                <p class="row-sub">Microsoft Certified &middot; expert tier</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2023</p>
+              <div>
+                <h4>Certified Kubernetes Administrator (CKA)</h4>
+                <p class="row-sub">CNCF &middot; hands-on exam</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2022</p>
+              <div>
+                <h4>PostgreSQL Professional Certification</h4>
+                <p class="row-sub">EDB &middot; professional level</p>
+              </div>
+            </li>
+            <li class="row">
+              <p class="row-label">2021</p>
+              <div>
+                <h4>Azure Data Engineer Associate</h4>
+                <p class="row-sub">Microsoft Certified &middot; associate tier</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="aside-note" data-reveal><strong>Languages &amp; affiliations:</strong> English (professional), Hindi (native), Telugu (conversational). Senior member of the ACM and a regular participant in PostgreSQL community mailing lists and patch reviews.</p>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE ============ -->
+  <section class="section" id="service" aria-labelledby="service-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Mentoring &amp; service</p>
+        <h2 id="service-h">The part of the job that compounds</h2>
+        <p class="sec-lede">Work that does not show up on a roadmap but shows up in everyone else&rsquo;s career.</p>
+      </header>
+      <div class="serve">
+        <article class="serve-item" data-reveal>
+          <p class="serve-stat">11 engineers</p>
+          <h3>Mentorship</h3>
+          <p>Mentored since 2019, four promoted to senior; six interns across three cohorts. I also run a monthly replication reading group inside the team.</p>
+        </article>
+        <article class="serve-item" data-reveal>
+          <p class="serve-stat">3 years</p>
+          <h3>Guest teaching</h3>
+          <p>Guest lecturer for CSE 414 (Introduction to Database Systems) at the University of Washington, 2023&ndash;2025: the replication and recovery lecture, plus term-project mentoring.</p>
+        </article>
+        <article class="serve-item" data-reveal>
+          <p class="serve-stat">64 CFPs</p>
+          <h3>Community</h3>
+          <p>Co-organizer of the Seattle PostgreSQL Meetup and CFP reviewer for PostgresConf US 2025; volunteer technical reviewer for two database textbooks.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECOMMENDATIONS ============ -->
+  <section class="section" id="recommendations" aria-labelledby="recommendations-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Recommendations</p>
+        <h2 id="recommendations-h">What colleagues and customers say</h2>
+        <p class="sec-lede">Written by people I have worked with closely: a manager, a partner team lead, and an engineer I mentored. Full letters available on request.</p>
+      </header>
+
+      <div class="recs">
+        <figure class="rec" data-reveal>
+          <p class="rec-rel">Manager &middot; 2019&ndash;present</p>
+          <blockquote>&ldquo;When the migration platform had to stand in front of a customer, Arjun was the person who had already rehearsed the failure. He turns messy incidents into runbooks the rest of us can follow.&rdquo;</blockquote>
+          <figcaption><strong>Sarah Okafor</strong>Partner Director of Engineering, Azure Database for PostgreSQL</figcaption>
+        </figure>
+        <figure class="rec" data-reveal>
+          <p class="rec-rel">Partner team &middot; customer migrations</p>
+          <blockquote>&ldquo;Our zero-downtime upgrade of a 4 TB database went exactly as the plan said it would, which almost never happens. Arjun&rsquo;s pre-flight checklist caught the sequence drift before it could reach the cutover window.&rdquo;</blockquote>
+          <figcaption><strong>Marcus Chen</strong>Principal Customer Engineering Lead</figcaption>
+        </figure>
+        <figure class="rec" data-reveal>
+          <p class="rec-rel">Mentee &middot; since 2022</p>
+          <blockquote>&ldquo;Arjun&rsquo;s code reviews are why I passed my first design review. He never just hands you the fix &mdash; he walks you back to the WAL record and lets you find it yourself.&rdquo;</blockquote>
+          <figcaption><strong>Priya Nair</strong>Senior Software Engineer, mentee since 2022</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact-panel" data-reveal>
+        <div>
+          <p class="eyebrow eyebrow-light">Contact</p>
+          <h2 id="contact-h">Have a PostgreSQL problem, a CFP, or a hard migration?</h2>
+          <p class="contact-copy">Email is best. For speaking requests, the recordings, slides, and articles on this page are yours to share with any program committee.</p>
+          <div class="contact-actions">
+            <a class="btn btn-paper" href="mailto:hello@arjunrao.dev">hello@arjunrao.dev</a>
+            <button class="btn btn-outline-light" type="button" data-print>Print / Save as PDF</button>
+          </div>
+        </div>
+        <ul class="contact-links">
+          <li><a href="#" data-placeholder aria-disabled="true">github.com/arjunrao-pg</a><span>GitHub</span></li>
+          <li><a href="#" data-placeholder aria-disabled="true">linkedin.com/in/arjunrao</a><span>LinkedIn</span></li>
+          <li><a href="#" data-placeholder aria-disabled="true">blog.arjunrao.dev</a><span>Blog &amp; RSS</span></li>
+          <li><a href="#" data-placeholder aria-disabled="true">@arjunrao_pg</a><span>Mastodon / social</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Arjun Rao &middot; Redmond, WA</p>
+    <p class="footer-note">Sample content for review &mdash; replace names, figures, patent numbers, and links with your own before publishing.</p>
+    <a href="#top">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  document.querySelectorAll('[data-print]').forEach(function (btn) {
+    btn.addEventListener('click', function () { window.print(); });
+  });
+
+  document.querySelectorAll('a[data-placeholder]').forEach(function (link) {
+    link.addEventListener('click', function (event) { event.preventDefault(); });
+  });
+
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.ev-card');
+  var count = document.getElementById('ev-count');
+  var total = cards.length;
+
+  function applyFilter(kind) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = kind === 'all' || card.dataset.kind === kind;
+      card.hidden = !match;
+      if (match) {
+        shown++;
+        card.classList.add('in');
+      }
+    });
+    if (count) count.textContent = 'Showing ' + shown + ' of ' + total + ' artifacts';
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      applyFilter(chip.dataset.filter);
+    });
+  });
+
+  var revealItems = document.querySelectorAll('[data-reveal]');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    root.classList.add('reveal-armed');
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
+    revealItems.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
+  var navMap = {};
+  navLinks.forEach(function (link) {
+    var id = link.getAttribute('href').slice(1);
+    if (document.getElementById(id)) navMap[id] = link;
+  });
+
+  if ('IntersectionObserver' in window) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) { link.removeAttribute('aria-current'); });
+        var active = navMap[entry.target.id];
+        if (active) active.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(navMap).forEach(function (id) {
+      navObserver.observe(document.getElementById(id));
+    });
+  }
+})();
+</script>
+</body>
+</html>
